@@ -26,7 +26,14 @@ const Contacto = () => {
             </div>
             <div>
               <p className="font-semibold text-stone-900">Teléfono / WhatsApp</p>
-              <p className="mt-1">+57 300 000 0000</p>
+              <a
+                href="https://wa.me/573332359677"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-block font-medium text-emerald-700 hover:underline"
+              >
+                +57 333 2359677
+              </a>
             </div>
             <div>
               <p className="font-semibold text-stone-900">Dirección</p>

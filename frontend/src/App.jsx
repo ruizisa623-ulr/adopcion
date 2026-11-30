@@ -15,7 +15,6 @@ import Login from "./pages/Login";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import DogsAdmin from "./pages/admin/DogsAdmin";
 import AdoptionsAdmin from "./pages/admin/AdoptionsAdmin";
-import ServicesAdmin from "./pages/admin/ServicesAdmin";
 import UsersAdmin from "./pages/admin/UsersAdmin";
 import RolesAdmin from "./pages/admin/RolesAdmin";
 
@@ -85,14 +84,6 @@ const App = () => {
           element={
             <ProtectedRoute requiredPermission="adopciones:leer">
               <AdoptionsAdmin />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="servicios"
-          element={
-            <ProtectedRoute requiredPermission="servicios:gestionar">
-              <ServicesAdmin />
             </ProtectedRoute>
           }
         />

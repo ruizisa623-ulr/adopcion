@@ -4,7 +4,6 @@ import { useAuth } from "../../hooks/useAuth";
 import {
   getAdoptions,
   getDogs,
-  getServices,
   getUsers,
 } from "../../services/adminService";
 
@@ -13,17 +12,13 @@ const AdminDashboard = () => {
   const [stats, setStats] = useState({
     dogs: 0,
     adoptions: 0,
-    services: 0,
     users: 0,
   });
 
   useEffect(() => {
     const loadSummary = async () => {
       try {
-        const [dogsData, servicesData] = await Promise.all([
-          getDogs(),
-          getServices(),
-        ]);
+        const dogsData = await getDogs();
 
         let adoptionsCount = 0;
         let usersCount = 0;
@@ -40,7 +35,6 @@ const AdminDashboard = () => {
         setStats({
           dogs: dogsData.length,
           adoptions: adoptionsCount,
-          services: servicesData.length,
           users: usersCount,
         });
       } catch {
@@ -78,7 +72,7 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
         <Link
           to="/admin/perros"
           className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs transition hover:border-amber-400 hover:shadow-md"
@@ -107,23 +101,6 @@ const AdminDashboard = () => {
             </p>
             <p className="mt-2 text-xs font-medium text-stone-600">
               Revisar y gestionar →
-            </p>
-          </Link>
-        )}
-
-        {hasPermission("servicios:gestionar") && (
-          <Link
-            to="/admin/servicios"
-            className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs transition hover:border-amber-400 hover:shadow-md"
-          >
-            <p className="text-xs font-semibold text-stone-500 uppercase">
-              Servicios del refugio
-            </p>
-            <p className="mt-2 text-3xl font-extrabold text-stone-900">
-              {stats.services}
-            </p>
-            <p className="mt-2 text-xs font-medium text-stone-600">
-              Gestionar servicios →
             </p>
           </Link>
         )}

@@ -21,11 +21,6 @@ const MENU_ITEMS = [
     permission: "adopciones:leer",
   },
   {
-    to: "/admin/servicios",
-    label: "Servicios",
-    permission: "servicios:gestionar",
-  },
-  {
     to: "/admin/usuarios",
     label: "Usuarios",
     permission: "usuarios:leer",

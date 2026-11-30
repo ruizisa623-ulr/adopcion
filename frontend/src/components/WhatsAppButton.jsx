@@ -1,5 +1,5 @@
 const WhatsAppButton = () => {
-  const phoneNumber = "57 3332359677";
+  const phoneNumber = "573332359677";
   const message = encodeURIComponent(
     "Hola Huellas de Amor, me gustaría recibir información sobre la adopción de perros."
   );

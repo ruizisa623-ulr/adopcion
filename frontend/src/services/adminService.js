@@ -58,27 +58,6 @@ export const uploadDogImage = (payload) =>
     body: JSON.stringify(payload),
   });
 
-// Servicios
-export const getServices = () =>
-  apiRequest("/api/servicios", { method: "GET" });
-export const createService = (payload) =>
-  apiRequest("/api/servicios", {
-    method: "POST",
-    body: JSON.stringify(payload),
-  });
-export const updateService = (id, payload) =>
-  apiRequest(`/api/servicios/${id}`, {
-    method: "PUT",
-    body: JSON.stringify(payload),
-  });
-export const toggleServiceStatus = (id, activo) =>
-  apiRequest(`/api/servicios/${id}/status`, {
-    method: "PATCH",
-    body: JSON.stringify({ activo }),
-  });
-export const deleteService = (id) =>
-  apiRequest(`/api/servicios/${id}`, { method: "DELETE" });
-
 // Solicitudes de adopción
 export const getAdoptions = () =>
   apiRequest("/api/adopciones", { method: "GET" });
